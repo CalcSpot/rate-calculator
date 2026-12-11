@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Hourly Rate Calculator: What Should You Charge?</title>
+<meta name="description" content="Free freelance hourly rate calculator. Enter your income goal, expenses, taxes and time off to see the hourly, daily and project rate you need to charge.">
+<link rel="canonical" href="https://YOURDOMAIN.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"How do I calculate my freelance hourly rate?","acceptedAnswer":{"@type":"Answer","text":"Add your desired take-home income and business expenses, divide by one minus your tax rate, then divide by the number of hours you can realistically bill in a year."}},
+    {"@type":"Question","name":"Why is my freelance rate higher than an employee's hourly wage?","acceptedAnswer":{"@type":"Answer","text":"Freelancers pay their own taxes, insurance, software and equipment, receive no paid time off, and cannot bill every working hour because of admin, sales and gaps between clients."}},
+    {"@type":"Question","name":"How many hours can a freelancer realistically bill per week?","acceptedAnswer":{"@type":"Answer","text":"Most freelancers bill between 15 and 30 hours per week. The rest of the week goes to marketing, admin, invoicing and finding clients."}}
+  ]
+}
+</script>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1a1d23;--muted:#5d6675;--accent:#1f6feb;--accent-d:#1858bd;--line:#e1e5eb;--good:#12805c}
+  @media (prefers-color-scheme:dark){:root{--bg:#12151a;--card:#1b2028;--ink:#eef1f5;--muted:#a0aab8;--line:#2c3440;--accent:#4c8dff;--accent-d:#3a78e6;--good:#3ecf9e}}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+  h1{font-size:1.7rem;line-height:1.2;margin:8px 0 6px}
+  h2{font-size:1.25rem;margin:32px 0 8px}
+  p.sub{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+  label{display:block;font-size:.88rem;font-weight:600;margin-bottom:4px}
+  .hint{font-size:.78rem;color:var(--muted);margin-top:3px}
+  input{width:100%;padding:11px 12px;font-size:1rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+  input:focus{outline:2px solid var(--accent);border-color:transparent}
+  .result{text-align:center}
+  .big{font-size:2.6rem;font-weight:800;color:var(--good);margin:4px 0}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .stat{background:var(--bg);border-radius:10px;padding:10px}
+  .stat b{display:block;font-size:1.15rem}
+  .stat span{font-size:.78rem;color:var(--muted)}
+  .proj{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:6px}
+  .proj div{flex:1;min-width:140px}
+  button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:1rem;font-weight:600;cursor:pointer}
+  button:hover{background:var(--accent-d)}
+  .tools a{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:var(--accent);text-decoration:none;font-weight:600}
+  .tools a:last-child{border-bottom:0}
+  .tools small{display:block;color:var(--muted);font-weight:400}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  summary{font-weight:600;cursor:pointer}
+  footer{font-size:.78rem;color:var(--muted);margin-top:30px}
+  .email{display:flex;gap:8px;flex-wrap:wrap}
+  .email input{flex:1;min-width:200px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Freelance Hourly Rate Calculator</h1>
+<p class="sub">Find out what you actually need to charge to hit your income goal after taxes, expenses and unpaid time.</p>
+
+<div class="card">
+  <div class="grid">
+    <div>
+      <label for="net">Desired yearly take-home pay ($)</label>
+      <input id="net" type="number" inputmode="decimal" value="70000">
+      <div class="hint">What you want in your pocket after taxes.</div>
+    </div>
+    <div>
+      <label for="exp">Yearly business expenses ($)</label>
+      <input id="exp" type="number" inputmode="decimal" value="6000">
+      <div class="hint">Software, equipment, insurance, coworking, ads.</div>
+    </div>
+    <div>
+      <label for="tax">Estimated tax rate (%)</label>
+      <input id="tax" type="number" inputmode="decimal" value="25">
+      <div class="hint">Income + self-employment tax. Ask an accountant if unsure.</div>
+    </div>
+    <div>
+      <label for="off">Weeks off per year</label>
+      <input id="off" type="number" inputmode="decimal" value="6">
+      <div class="hint">Vacation, holidays, sick days.</div>
+    </div>
+    <div>
+      <label for="hrs">Billable hours per week</label>
+      <input id="hrs" type="number" inputmode="decimal" value="25">
+      <div class="hint">Most freelancers bill 15 to 30. The rest is admin and sales.</div>
+    </div>
+    <div>
+      <label for="buf">Safety buffer (%)</label>
+      <input id="buf" type="number" inputmode="decimal" value="10">
+      <div class="hint">Covers late payments and slow months.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card result" aria-live="polite">
+  <div style="color:var(--muted);font-size:.9rem">You should charge at least</div>
+  <div class="big" id="rate">$0</div>
+  <div style="color:var(--muted)">per billable hour</div>
+  <div class="stats">
+    <div class="stat"><b id="day">$0</b><span>Day rate (8 hrs)</span></div>
+    <div class="stat"><b id="month">$0</b><span>Monthly revenue needed</span></div>
+    <div class="stat"><b id="year">$0</b><span>Yearly revenue needed</span></div>
+    <div class="stat"><b id="bill">0</b><span>Billable hours per year</span></div>
+  </div>
+</div>
+
+<div class="card">
+  <strong>Quote a project</strong>
+  <div class="proj">
+    <div>
+      <label for="ph">Estimated hours</label>
+      <input id="ph" type="number" inputmode="decimal" value="20">
+    </div>
+    <div>
+      <label>Minimum project price</label>
+      <input id="pp" type="text" readonly>
+    </div>
+  </div>
+  <div class="hint" style="margin-top:8px">Tip: add 20 to 30 percent to your hour estimate. Projects almost always take longer than planned.</div>
+</div>
+
+<div class="card tools">
+  <strong>Tools freelancers use to get paid and stay organized</strong>
+  <!-- REPLACE the # links with your affiliate links after you sign up for each program. -->
+  <a href="#" rel="sponsored noopener" target="_blank">Invoicing and accounting software<small>Send invoices, track expenses, collect payments online.</small></a>
+  <a href="#" rel="sponsored noopener" target="_blank">Time tracking app<small>Find out how many hours you really bill.</small></a>
+  <a href="#" rel="sponsored noopener" target="_blank">Contract and proposal templates<small>Protect your rate and get paid on time.</small></a>
+</div>
+
+<div class="card">
+  <strong>Get the free freelance pricing cheat sheet</strong>
+  <p class="hint" style="margin:4px 0 10px">One email with rate-raising scripts. No spam.</p>
+  <!-- Replace action with your email provider's form URL (MailerLite, ConvertKit, Buttondown). -->
+  <form class="email" action="#" method="post">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Send it</button>
+  </form>
+</div>
+
+<h2>How the calculation works</h2>
+<p>The calculator starts with the money you want to keep, adds your business expenses, and grosses that up for taxes. It then adds your safety buffer and divides the total by the hours you can actually bill in a year.</p>
+<p><code>Revenue needed = (take-home + expenses) ÷ (1 − tax rate) × (1 + buffer)</code><br>
+<code>Hourly rate = revenue needed ÷ ((52 − weeks off) × billable hours per week)</code></p>
+
+<h2>Why freelancers need to charge more than employees</h2>
+<p>An employee's wage covers only the hours worked. A freelancer's rate also has to pay for self-employment tax, health insurance, software, equipment, retirement savings, unpaid vacation and the hours spent finding clients and sending invoices. That is why a common rule of thumb is to charge two to three times the hourly wage of an equivalent job.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary>How do I calculate my freelance hourly rate?</summary><p>Add your desired take-home income and business expenses, divide by one minus your tax rate, then divide by the hours you can realistically bill in a year. The calculator above does this for you.</p></details>
+<details><summary>How many hours can a freelancer realistically bill per week?</summary><p>Most freelancers bill between 15 and 30 hours. The rest of the week goes to marketing, admin, invoicing and finding clients.</p></details>
+<details><summary>Should I charge hourly or per project?</summary><p>Project pricing usually earns more once you are fast at the work, because you are paid for the result instead of the time. Use your hourly rate as the floor when you quote.</p></details>
+<details><summary>What tax rate should I enter?</summary><p>Many US freelancers set aside 25 to 30 percent for federal income and self-employment tax, plus any state tax. Your actual rate depends on your income and location, so confirm with a tax professional.</p></details>
+
+<footer>
+  This calculator provides estimates for planning and is not tax, legal or financial advice. Some links on this page are affiliate links; we may earn a commission at no extra cost to you.
+</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+function calc(){
+  const net=+$('net').value||0, exp=+$('exp').value||0;
+  const tax=Math.min(Math.max(+$('tax').value||0,0),90)/100;
+  const off=Math.min(Math.max(+$('off').value||0,0),51);
+  const hrs=Math.max(+$('hrs').value||0,0.1);
+  const buf=Math.max(+$('buf').value||0,0)/100;
+  const revenue=(net+exp)/(1-tax)*(1+buf);
+  const billable=(52-off)*hrs;
+  const rate=revenue/billable;
+  $('rate').textContent=money(rate);
+  $('day').textContent=money(rate*8);
+  $('month').textContent=money(revenue/12);
+  $('year').textContent=money(revenue);
+  $('bill').textContent=Math.round(billable).toLocaleString('en-US');
+  $('pp').value=money(rate*(+$('ph').value||0));
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+calc();
+</script>
+</body>
+</html>
